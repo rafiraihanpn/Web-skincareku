@@ -1,0 +1,161 @@
+/**
+ * Skincareku - User UI Styling
+ * Arsitektur CSS3: Komponen Halaman Pelanggan, Drawer Keranjang, Wishlist & Modal Quick View
+ */
+
+/* Navigation Header */
+.user-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(253, 249, 243, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+/* Hero Flat-lay Section */
+.hero-flatlay {
+  position: relative;
+  background-color: #fbf0f4;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 580px;
+}
+
+.hero-overlay-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 20px 40px -15px rgba(107, 29, 47, 0.15);
+}
+
+/* Badge Badging */
+.badge-primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.badge-secondary {
+  background-color: var(--color-secondary-light);
+  color: var(--color-secondary-dark);
+}
+
+.badge-bpom {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--color-secondary);
+  border: 1px solid rgba(63, 102, 92, 0.25);
+}
+
+/* Drawer Component (Cart & Wishlist) */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(3px);
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.drawer-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer-panel {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  max-width: 440px;
+  background-color: #fdf9f3;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+  z-index: 51;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-panel.active {
+  transform: translateX(0);
+}
+
+/* Modal Quick View */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 60;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-dialog {
+  background-color: #ffffff;
+  border-radius: 24px;
+  max-width: 760px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  transform: scale(0.95);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-backdrop.active .modal-dialog {
+  transform: scale(1);
+}
+
+/* Skin Quiz / "Kenali Kulit" Card States */
+.quiz-card-selectable {
+  border: 1px solid var(--color-border-subtle);
+  background-color: #ffffff;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.quiz-card-selectable:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.quiz-card-selectable.selected {
+  border: 2px solid var(--color-primary);
+  background-color: #fbf0f4;
+  box-shadow: 0 8px 20px -4px rgba(157, 60, 94, 0.15);
+}
+
+/* Progress Indicator */
+.stepper-indicator {
+  transition: width 0.4s ease;
+}
+
+/* Product Detail Page Tabs */
+.pdp-tab-btn {
+  padding: 10px 18px;
+  border-bottom: 2px solid transparent;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--color-text-subtle);
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.pdp-tab-btn.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}

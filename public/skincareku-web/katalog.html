@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Katalog Produk &amp; Manajemen Stok — Skincareku</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body class="bg-[#fdf9f3] text-[#1c1c18]">
+    <header class="bg-[#fdf9f3]/95 backdrop-blur-md border-b border-[#dac0c5]/40 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-[#f9e4ea] border border-[#6B1D2F]/20 flex items-center justify-center text-[#6B1D2F] font-headline font-bold text-lg">S</div>
+          <div>
+            <h1 class="font-headline text-xl font-bold text-[#6B1D2F] leading-none">Skincareku</h1>
+            <span class="text-[11px] text-[#544246]">Katalog Produk &amp; Kontrol Inventaris</span>
+          </div>
+        </a>
+        <div class="flex items-center gap-2 text-xs font-semibold">
+          <a href="admin.html" class="px-3.5 py-2 rounded-full bg-white border border-[#dac0c5]/50 text-[#544246] hover:border-[#9d3c5e]">Dashboard ABC</a>
+          <a href="analisis-kulit.html" class="px-3.5 py-2 rounded-full bg-[#ffd9e1] text-[#6B1D2F]">Kenali Jenis Kulitmu</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-6 space-y-6">
+      <section class="bg-white rounded-2xl border border-[#dac0c5]/45 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#dac0c5]/30">
+          <div>
+            <h2 class="font-headline text-2xl font-bold text-[#9d3c5e]">Katalog Produk Klinik</h2>
+            <p class="text-xs text-[#544246] mt-0.5">Filter status stok, kategori, atau klik <strong>Edit</strong> untuk memperbarui informasi SKU.</p>
+          </div>
+        </div>
+
+        <!-- Filter Chips & Pencarian -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-stock-chip="all" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#9d3c5e] text-white cursor-pointer">
+              Semua (<span id="chip-all-count">0</span>)
+            </button>
+            <button type="button" data-stock-chip="fast-empty" class="px-4 py-2 rounded-full text-xs font-semibold bg-white border border-[#ba1a1a]/35 text-[#93000a] cursor-pointer">
+              Cepat Habis (<span id="chip-fast-count">0</span>)
+            </button>
+            <button type="button" data-stock-chip="low-stock" class="px-4 py-2 rounded-full text-xs font-semibold bg-white border border-[#d97706]/45 text-[#b45309] cursor-pointer">
+              Stok Rendah
+            </button>
+            <button type="button" data-stock-chip="class-a" class="px-3.5 py-2 rounded-full text-xs font-semibold bg-white border border-[#dac0c5]/60 text-[#544246] cursor-pointer">Kelas A</button>
+            <button type="button" data-stock-chip="class-b" class="px-3.5 py-2 rounded-full text-xs font-semibold bg-white border border-[#dac0c5]/60 text-[#544246] cursor-pointer">Kelas B</button>
+            <button type="button" data-stock-chip="class-c" class="px-3.5 py-2 rounded-full text-xs font-semibold bg-white border border-[#dac0c5]/60 text-[#544246] cursor-pointer">Kelas C</button>
+          </div>
+
+          <div class="flex items-center gap-2.5 w-full lg:w-auto">
+            <input id="catalog-search-input" type="text" placeholder="Cari SKU atau nama produk..." class="flex-1 lg:w-60 px-4 py-2 rounded-full bg-[#fdf9f3] border border-[#dac0c5]/60 text-xs focus:bg-white focus:outline-none focus:border-[#9d3c5e]" />
+            <select id="catalog-category-select" class="px-4 py-2 rounded-full bg-[#fdf9f3] border border-[#dac0c5]/60 text-xs font-semibold focus:outline-none focus:border-[#9d3c5e]">
+              <option value="Semua">Semua Kategori</option>
+              <option value="Serum & Essence">Serum &amp; Essence</option>
+              <option value="Moisturizer & Krim">Moisturizer &amp; Krim</option>
+              <option value="Sunscreen & Proteksi">Sunscreen &amp; Proteksi</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Grid Kartu Produk -->
+        <div id="catalog-product-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      </section>
+    </main>
+
+    <!-- MODAL: UBAH INFORMASI PRODUK -->
+    <div id="edit-product-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-[#1c1c18]/55 backdrop-blur-sm p-4 overflow-y-auto">
+      <div class="bg-white rounded-3xl max-w-lg w-full border border-[#dac0c5]/50 shadow-2xl overflow-hidden animate-fade-up">
+        <div class="px-6 py-4 bg-[#f7f3ed] border-b border-[#dac0c5]/40 flex items-center justify-between">
+          <h2 class="font-headline text-lg font-bold text-[#1c1c18]">Ubah Informasi Produk</h2>
+          <button type="button" data-close-edit-modal class="w-8 h-8 rounded-full bg-white border border-[#dac0c5]/60 text-[#544246] hover:text-[#9d3c5e] font-bold cursor-pointer">×</button>
+        </div>
+
+        <form id="edit-product-form" class="p-6 space-y-4 text-xs">
+          <input id="edit-product-id" type="hidden" />
+          <div>
+            <label class="block font-semibold text-[#1c1c18] mb-1" for="edit-product-name">Nama Produk</label>
+            <input id="edit-product-name" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#fdf9f3] border border-[#dac0c5]/60 focus:outline-none focus:border-[#9d3c5e]" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-[#1c1c18] mb-1" for="edit-product-sku">Kode SKU</label>
+              <input id="edit-product-sku" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#fdf9f3] border border-[#dac0c5]/60 focus:outline-none focus:border-[#9d3c5e]" />
+            </div>
+            <div>
+              <label class="block font-semibold text-[#1c1c18] mb-1" for="edit-product-price">Harga Jual (Rp)</label>
+              <input id="edit-product-price" type="number" min="0" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#fdf9f3] border border-[#dac0c5]/60 focus:outline-none focus:border-[#9d3c5e]" />
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold text-[#1c1c18] mb-1" for="edit-product-category">Kategori</label>
+            <select id="edit-product-category" class="w-full px-3.5 py-2.5 rounded-xl bg-[#fdf9f3] border border-[#dac0c5]/60 focus:outline-none focus:border-[#9d3c5e]">
+              <option value="Serum & Essence">Serum &amp; Essence</option>
+              <option value="Moisturizer & Krim">Moisturizer &amp; Krim</option>
+              <option value="Sunscreen & Proteksi">Sunscreen &amp; Proteksi</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-[#1c1c18] mb-1" for="edit-product-stock">Stok Saat Ini (Pcs)</label>
+              <input id="edit-product-stock" type="number" min="0" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#fdf9f3] border border-[#dac0c5]/60 focus:outline-none focus:border-[#9d3c5e]" />
+            </div>
+            <div>
+              <label class="block font-semibold text-[#1c1c18] mb-1" for="edit-product-capacity">Kapasitas Rak Maks.</label>
+              <input id="edit-product-capacity" type="number" min="1" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#fdf9f3] border border-[#dac0c5]/60 focus:outline-none focus:border-[#9d3c5e]" />
+            </div>
+          </div>
+          <div class="flex justify-end gap-2.5 pt-3 border-t border-[#dac0c5]/30">
+            <button type="button" data-close-edit-modal class="px-5 py-2.5 rounded-full bg-[#f7f3ed] text-[#544246] font-semibold cursor-pointer">Batal</button>
+            <button type="submit" class="px-6 py-2.5 rounded-full bg-[#9d3c5e] hover:bg-[#85304e] text-white font-bold cursor-pointer">Simpan Perubahan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Navigasi Utama" class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#dac0c5]/50 shadow-lg">
+      <div class="max-w-xl mx-auto grid grid-cols-4 h-16 text-[11px]">
+        <a href="index.html#beranda" class="flex flex-col items-center justify-center gap-1 text-[#544246] hover:text-[#9d3c5e]"><span>🏠</span><span>Beranda</span></a>
+        <a href="index.html#kasir" class="flex flex-col items-center justify-center gap-1 text-[#544246] hover:text-[#9d3c5e]"><span>🧮</span><span>Kasir</span></a>
+        <a href="transaksi.html" class="flex flex-col items-center justify-center gap-1 text-[#544246] hover:text-[#9d3c5e]"><span>🧾</span><span>Transaksi</span></a>
+        <a href="index.html#pengaturan" class="flex flex-col items-center justify-center gap-1 text-[#544246] hover:text-[#9d3c5e]"><span>⚙️</span><span>Pengaturan</span></a>
+      </div>
+    </nav>
+
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>

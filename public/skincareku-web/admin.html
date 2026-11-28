@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Admin &amp; Klasifikasi ABC — Skincareku</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body class="bg-[#fdf9f3] text-[#1c1c18]">
+    <header class="bg-[#fdf9f3]/95 backdrop-blur-md border-b border-[#dac0c5]/40 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-[#f9e4ea] border border-[#6B1D2F]/20 flex items-center justify-center text-[#6B1D2F] font-headline font-bold text-lg">S</div>
+          <div>
+            <h1 class="font-headline text-xl font-bold text-[#6B1D2F] leading-none">Skincareku</h1>
+            <span class="text-[11px] text-[#544246]">Dashboard Admin &amp; Analisis ABC</span>
+          </div>
+        </a>
+        <div class="flex items-center gap-2 text-xs font-semibold">
+          <a href="katalog.html" class="px-4 py-2 rounded-full bg-white border border-[#dac0c5]/60 text-[#544246] hover:border-[#9d3c5e]">Kelola Katalog</a>
+          <a href="index.html#kasir" class="px-4 py-2 rounded-full bg-[#9d3c5e] text-white">Buka Kasir</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-6 space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Kartu Distribusi Stok -->
+        <section class="lg:col-span-5 bg-white rounded-2xl p-6 border border-[#dac0c5]/45 flex flex-col justify-between space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-headline text-xl font-bold text-[#1c1c18]">Distribusi Stok</h2>
+              <p class="text-xs text-[#544246]">Sebaran unit stok per kategori produk</p>
+            </div>
+            <div class="inline-flex bg-[#f7f3ed] border border-[#dac0c5]/40 rounded-full p-1 text-xs font-semibold">
+              <button type="button" data-chart-mode="donut" class="px-3 py-1 rounded-full bg-[#9d3c5e] text-white cursor-pointer">Donut</button>
+              <button type="button" data-chart-mode="bar" class="px-3 py-1 rounded-full text-[#544246] cursor-pointer">Bar</button>
+            </div>
+          </div>
+          <div id="stock-distribution-chart" class="py-2"></div>
+        </section>
+
+        <!-- Kartu Analisis Klasifikasi ABC -->
+        <section class="lg:col-span-7 bg-white rounded-2xl p-6 border border-[#dac0c5]/45 flex flex-col justify-between space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 class="font-headline text-xl font-bold text-[#1c1c18]">Analisis Klasifikasi ABC</h2>
+              <p class="text-xs text-[#544246]">Prioritas inventaris berdasarkan kontribusi nilai aset atau penjualan</p>
+            </div>
+            <div class="inline-flex bg-[#f7f3ed] border border-[#dac0c5]/40 rounded-full p-1 text-xs font-semibold">
+              <button type="button" data-abc-mode="stock" class="px-3.5 py-1.5 rounded-full bg-[#9d3c5e] text-white cursor-pointer">Nilai Stok</button>
+              <button type="button" data-abc-mode="sales" class="px-3.5 py-1.5 rounded-full text-[#544246] cursor-pointer">Penjualan</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-2">
+              <span class="font-medium text-[#544246]">Persentase Kontribusi</span>
+              <span id="abc-total-value" class="font-bold text-[#1c1c18] tabular-nums">Total: Rp 0</span>
+            </div>
+            <div id="abc-progress-bar" class="w-full h-7 rounded-full bg-[#f7f3ed] overflow-hidden flex text-[11px] font-bold text-white"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-4 rounded-2xl border border-[#ba1a1a]/30 bg-[#ffdad6]/20">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="w-6 h-6 rounded-lg bg-[#ba1a1a] text-white text-xs font-bold flex items-center justify-center">A</span>
+                <span class="text-xs font-bold">KELAS A (Utama)</span>
+              </div>
+              <p id="abc-a-count" class="text-xs text-[#544246]">0 Produk</p>
+              <p id="abc-a-value" class="font-headline text-base font-bold text-[#ba1a1a] tabular-nums mt-0.5">Rp 0</p>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-[#d97706]/35 bg-amber-50/70">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="w-6 h-6 rounded-lg bg-[#d97706] text-white text-xs font-bold flex items-center justify-center">B</span>
+                <span class="text-xs font-bold">KELAS B (Menengah)</span>
+              </div>
+              <p id="abc-b-count" class="text-xs text-[#544246]">0 Produk</p>
+              <p id="abc-b-value" class="font-headline text-base font-bold text-[#b45309] tabular-nums mt-0.5">Rp 0</p>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-[#3f665c]/30 bg-[#c1ebdf]/25">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="w-6 h-6 rounded-lg bg-[#3f665c] text-white text-xs font-bold flex items-center justify-center">C</span>
+                <span class="text-xs font-bold">KELAS C (Pelengkap)</span>
+              </div>
+              <p id="abc-c-count" class="text-xs text-[#544246]">0 Produk</p>
+              <p id="abc-c-value" class="font-headline text-base font-bold text-[#3f665c] tabular-nums mt-0.5">Rp 0</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Navigasi Utama" class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#dac0c5]/50 shadow-lg">
+      <div class="max-w-xl mx-auto grid grid-cols-4 h-16 text-[11px]">
+        <a href="index.html#beranda" class="flex flex-col items-center justify-center gap-1 text-[#544246] hover:text-[#9d3c5e]"><span>🏠</span><span>Beranda</span></a>
+        <a href="index.html#kasir" class="flex flex-col items-center justify-center gap-1 text-[#544246] hover:text-[#9d3c5e]"><span>🧮</span><span>Kasir</span></a>
+        <a href="transaksi.html" class="flex flex-col items-center justify-center gap-1 text-[#544246] hover:text-[#9d3c5e]"><span>🧾</span><span>Transaksi</span></a>
+        <a href="index.html#pengaturan" class="flex flex-col items-center justify-center gap-1 text-[#544246] hover:text-[#9d3c5e]"><span>⚙️</span><span>Pengaturan</span></a>
+      </div>
+    </nav>
+
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>

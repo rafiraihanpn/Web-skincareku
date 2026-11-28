@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kenali Jenis Kulitmu — Temukan Skincare Idealmu | Skincareku</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body class="bg-[#fdf9f3] text-[#1c1c18]">
+    <header class="bg-[#fdf9f3]/95 backdrop-blur-md border-b border-[#dac0c5]/40 sticky top-0 z-30">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-[#f9e4ea] border border-[#6B1D2F]/20 flex items-center justify-center text-[#6B1D2F] font-headline font-bold text-lg">S</div>
+          <div>
+            <h1 class="font-headline text-xl font-bold text-[#6B1D2F] leading-none">Skincareku</h1>
+            <span class="text-[11px] text-[#544246]">Panduan Personalisasi Perawatan Kulit</span>
+          </div>
+        </a>
+        <a href="katalog.html" class="px-4 py-2 rounded-full bg-white border border-[#dac0c5]/60 text-xs font-semibold text-[#544246] hover:border-[#9d3c5e]">
+          Lihat Semua Produk
+        </a>
+      </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+      <!-- Intro Ramah Pengguna -->
+      <div class="text-center max-w-2xl mx-auto space-y-2.5">
+        <span class="inline-block px-4 py-1 rounded-full bg-[#c1ebdf]/60 text-[#00201a] text-xs font-semibold">
+          Cepat &amp; Mudah • Hanya 1 Menit
+        </span>
+        <h2 class="font-headline text-3xl sm:text-4xl font-bold text-[#1c1c18]">
+          Kenali Jenis Kulitmu &amp; Temukan Skincare Idealmu
+        </h2>
+        <p class="text-xs sm:text-sm text-[#544246] leading-relaxed">
+          Pilih kondisi kulit yang paling terasa sehari-hari. Tidak perlu bingung istilah rumit—kami langsung mencocokkan rangkaian produk klinik yang paling pas untukmu.
+        </p>
+      </div>
+
+      <!-- Form Interaktif 3 Langkah Ringkas -->
+      <form id="skin-analysis-form" class="bg-white rounded-3xl p-6 sm:p-8 border border-[#dac0c5]/50 shadow-sm space-y-7">
+        <!-- Langkah 1 -->
+        <div class="space-y-3">
+          <h3 class="font-headline text-lg font-bold text-[#1c1c18]">1. Bagaimana kondisi kulit wajahmu sehari-hari?</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <button type="button" data-skin-type="normal" class="p-4 rounded-2xl border border-[#dac0c5]/50 text-left cursor-pointer transition-all">
+              <strong class="block text-[#1c1c18]">Normal Seimbang</strong>
+              <span class="text-[#544246]">Nyaman, tidak terlalu berminyak atau kering</span>
+            </button>
+            <button type="button" data-skin-type="oily" class="p-4 rounded-2xl border border-[#dac0c5]/50 text-left cursor-pointer transition-all">
+              <strong class="block text-[#1c1c18]">Cenderung Berminyak</strong>
+              <span class="text-[#544246]">Mudah mengkilap dan pori tampak besar</span>
+            </button>
+            <button type="button" data-skin-type="dry" class="p-4 rounded-2xl border border-[#dac0c5]/50 text-left cursor-pointer transition-all">
+              <strong class="block text-[#1c1c18]">Kering &amp; Terasa Tertarik</strong>
+              <span class="text-[#544246]">Tampak kusam dan butuh kelembapan ekstra</span>
+            </button>
+            <button type="button" data-skin-type="combination" class="p-4 rounded-2xl border border-[#dac0c5]/50 text-left cursor-pointer transition-all">
+              <strong class="block text-[#1c1c18]">Kombinasi (Area T)</strong>
+              <span class="text-[#544246]">Dahi/hidung berminyak, area pipi cenderung kering</span>
+            </button>
+            <button type="button" data-skin-type="sensitive" class="p-4 rounded-2xl border border-[#dac0c5]/50 text-left sm:col-span-2 cursor-pointer transition-all">
+              <strong class="block text-[#1c1c18]">Sensitif &amp; Mudah Memerah</strong>
+              <span class="text-[#544246]">Cepat terasa perih atau kemerahan saat mencoba produk baru</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Langkah 2 -->
+        <div class="space-y-3 pt-5 border-t border-[#dac0c5]/30">
+          <h3 class="font-headline text-lg font-bold text-[#1c1c18]">2. Fokus perawatan apa yang ingin diutamakan? <span class="text-xs font-normal text-[#877276]">(Pilih maks. 2)</span></h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <button type="button" data-skin-concern="dark_spots" class="p-4 rounded-2xl border border-[#dac0c5]/50 text-left cursor-pointer transition-all">
+              <strong class="block text-[#9d3c5e]">Memudarkan Flek Hitam &amp; Bekas Jerawat</strong>
+              <span class="text-[#544246]">Meratakan warna kulit kusam agar tampak lebih cerah</span>
+            </button>
+            <button type="button" data-skin-concern="skin_barrier" class="p-4 rounded-2xl border border-[#dac0c5]/50 text-left cursor-pointer transition-all">
+              <strong class="block text-[#3f665c]">Menenangkan Kemerahan &amp; Memperkuat Barrier</strong>
+              <span class="text-[#544246]">Mengurangi rasa perih serta menjaga kelembapan alami</span>
+            </button>
+            <button type="button" data-skin-concern="active_acne" class="p-4 rounded-2xl border border-[#dac0c5]/50 text-left cursor-pointer transition-all">
+              <strong class="block text-[#1c1c18]">Meredakan Jerawat &amp; Membersihkan Pori</strong>
+              <span class="text-[#544246]">Mengontrol minyak berlebih dan komedo membandel</span>
+            </button>
+            <button type="button" data-skin-concern="anti_aging" class="p-4 rounded-2xl border border-[#dac0c5]/50 text-left cursor-pointer transition-all">
+              <strong class="block text-[#1c1c18]">Merawat Elastisitas &amp; Garis Halus</strong>
+              <span class="text-[#544246]">Menjaga kulit tetap kenyal dan kencang setiap hari</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Langkah 3 -->
+        <div class="pt-5 border-t border-[#dac0c5]/30 grid grid-cols-1 sm:grid-cols-2 gap-4 items-center text-xs">
+          <div>
+            <label class="block font-semibold text-[#1c1c18] mb-1.5" for="analysis-client-name">Nama Panggilanmu (untuk label rekomendasi)</label>
+            <input id="analysis-client-name" type="text" placeholder="Contoh: Clara" class="w-full px-4 py-2.5 rounded-xl bg-[#fdf9f3] border border-[#dac0c5]/60 focus:outline-none focus:border-[#9d3c5e]" />
+          </div>
+          <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#f7f3ed] border border-[#3f665c]/30 cursor-pointer">
+            <input id="analysis-pregnancy-safe" type="checkbox" class="w-4 h-4 accent-[#3f665c]" />
+            <span>
+              <strong class="block text-[#1c1c18]">Filter Aman Bumil &amp; Busui</strong>
+              <span class="text-[11px] text-[#544246]">Hanya tampilkan formula lembut bebas asam dosis tinggi</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#9d3c5e] hover:bg-[#85304e] text-white text-xs font-bold shadow-md transition-colors cursor-pointer">
+            Temukan Skincare Idealmu
+          </button>
+        </div>
+      </form>
+
+      <!-- Hasil Rekomendasi Produk -->
+      <section id="skin-analysis-result" class="hidden space-y-5 animate-fade-up">
+        <div class="bg-[#f7f3ed] rounded-3xl p-6 border border-[#dac0c5]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#3f665c]">Hasil Pencocokan Kulit</span>
+            <h3 id="result-client-heading" class="font-headline text-2xl font-bold text-[#1c1c18]">Rekomendasi Skincare Ideal</h3>
+            <p id="result-skin-summary" class="text-xs text-[#544246] mt-0.5"></p>
+          </div>
+          <a href="katalog.html" class="px-5 py-2.5 rounded-full bg-white border border-[#dac0c5]/60 text-xs font-bold text-[#9d3c5e] shrink-0 text-center">
+            Jelajahi Katalog Lengkap
+          </a>
+        </div>
+
+        <div id="recommended-products-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Navigasi Utama" class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#dac0c5]/50 shadow-lg">
+      <div class="max-w-xl mx-auto grid grid-cols-4 h-16 text-[11px]">
+        <a href="index.html#beranda" class="flex flex-col items-center justify-center gap-1 text-[#544246] hover:text-[#9d3c5e]"><span>🏠</span><span>Beranda</span></a>
+        <a href="index.html#kasir" class="flex flex-col items-center justify-center gap-1 text-[#544246] hover:text-[#9d3c5e]"><span>🧮</span><span>Kasir</span></a>
+        <a href="transaksi.html" class="flex flex-col items-center justify-center gap-1 text-[#544246] hover:text-[#9d3c5e]"><span>🧾</span><span>Transaksi</span></a>
+        <a href="index.html#pengaturan" class="flex flex-col items-center justify-center gap-1 text-[#544246] hover:text-[#9d3c5e]"><span>⚙️</span><span>Pengaturan</span></a>
+      </div>
+    </nav>
+
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>

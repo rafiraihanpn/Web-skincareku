@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Portal Admin &amp; Backoffice — Skincareku</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#9d3c5e',
+            'primary-dark': '#6b1d2f',
+            'primary-light': '#ffd9e1',
+            secondary: '#3f665c',
+            'secondary-light': '#c1ebdf',
+            background: '#fdf9f3',
+            surface: '#ffffff'
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'Georgia', 'serif'],
+            body: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+
+  <!-- Core & Admin Styling -->
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+
+  <!--
+    ==========================================================================
+    CATATAN ARSITEKTUR KEAMANAN:
+    Area portal admin ini sengaja diisolasi di sub-direktori `/admin-portal/`
+    agar tidak terhubung ke navigasi publik pengguna.
+    Pada lingkungan produksi, URL `/admin-portal/*` wajib diproteksi menggunakan
+    autentikasi sisi server (JWT/Session Cookie) dan pembatasan firewall/IP.
+    ==========================================================================
+  -->
+</head>
+<body class="min-h-screen bg-[#fdf9f3] text-[#1c1c18] font-body flex flex-col justify-center px-4 py-8 sm:px-6 lg:px-12 selection:bg-[#ffd9e1] selection:text-[#9d3c5e]">
+
+  <div class="w-full max-w-5xl mx-auto">
+    <!-- Main Split-Screen Container -->
+    <main class="bg-white rounded-3xl border border-[#dac0c5]/50 shadow-lg overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch">
+      <!-- Left Panel: Brand Visual & Botanical Identity -->
+      <div class="hidden md:flex md:col-span-6 relative bg-[#f7f3ed] flex-col justify-between overflow-hidden min-h-[560px] p-10" style="background-image: url('../assets/images/banner.jpg'); background-size: cover; background-position: center;">
+        <!-- Backdrop gradient -->
+        <div class="absolute inset-0 bg-gradient-to-t from-[#1c1c18]/85 via-[#1c1c18]/40 to-[#1c1c18]/30"></div>
+
+        <!-- Brand Wordmark -->
+        <div class="relative z-10 flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-white/90 border border-white/40 flex items-center justify-center p-1.5 shadow">
+            <img src="../assets/images/logo-skincareku.png" alt="Logo Skincareku" class="w-full h-full object-contain mix-blend-multiply">
+          </div>
+          <span class="font-headline text-2xl font-bold text-white tracking-tight">Skincareku</span>
+        </div>
+
+        <!-- Editorial Copy -->
+        <div class="relative z-10 space-y-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#ffd9e1] bg-white/10 px-3 py-1 rounded-full backdrop-blur-xs">
+            Internal Backoffice &amp; Kasir POS
+          </span>
+          <h1 class="font-headline text-3xl font-bold text-white leading-snug">
+            Sistem Manajemen Klinik &amp; Inventaris Real-Time.
+          </h1>
+          <p class="text-xs text-white/85 leading-relaxed max-w-sm">
+            Akses transaksi kasir terpadu, kontrol katalog stok, analisis klasifikasi ABC, dan riwayat audit trail dalam satu dasbor aman.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Panel: Minimalist Login Form -->
+      <div class="md:col-span-6 p-8 sm:p-12 flex flex-col justify-center bg-white">
+        <div class="w-full max-w-sm mx-auto space-y-6">
+          <!-- Mobile Brand Logo -->
+          <div class="md:hidden flex items-center gap-3 mb-2">
+            <div class="w-10 h-10 rounded-full bg-[#fbf0f4] border border-[#dac0c5]/50 flex items-center justify-center p-1.5">
+              <img src="../assets/images/logo-skincareku.png" alt="Logo Skincareku" class="w-full h-full object-contain mix-blend-multiply">
+            </div>
+            <div>
+              <span class="font-headline text-xl font-bold text-[#9d3c5e]">Skincareku</span>
+              <span class="text-[10px] text-[#877276] uppercase tracking-wider block">Admin Portal</span>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="font-headline text-2xl sm:text-3xl font-bold text-[#1c1c18]">Selamat Datang</h2>
+            <p class="text-xs sm:text-sm text-[#544246] mt-1">
+              Masuk dengan kredensial staf atau dokter penanggung jawab untuk mengakses sistem.
+            </p>
+          </div>
+
+          <!-- Alert Pesan Status -->
+          <div id="login-alert" class="hidden px-4 py-3 rounded-xl text-xs font-semibold flex items-center gap-2"></div>
+
+          <!-- Form Login -->
+          <form id="admin-login-form" class="space-y-4">
+            <div>
+              <label for="admin-identifier" class="block text-xs font-bold text-[#1c1c18] mb-1.5">Email atau Username</label>
+              <div class="relative">
+                <input type="text" id="admin-identifier" value="admin@skincareku.id" required class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#f7f3ed] border border-[#dac0c5]/60 text-xs text-[#1c1c18] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#9d3c5e]">
+                <span class="material-symbols-outlined absolute left-3 top-2.5 text-[#877276] text-lg">person</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="admin-password" class="block text-xs font-bold text-[#1c1c18]">Kata Sandi</label>
+                <span class="text-[11px] text-[#877276]">Default: admin123</span>
+              </div>
+              <div class="relative">
+                <input type="password" id="admin-password" value="admin123" required class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-[#f7f3ed] border border-[#dac0c5]/60 text-xs text-[#1c1c18] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#9d3c5e]">
+                <span class="material-symbols-outlined absolute left-3 top-2.5 text-[#877276] text-lg">lock</span>
+                <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-2.5 text-[#877276] hover:text-[#1c1c18] cursor-pointer">
+                  <span id="pwd-icon" class="material-symbols-outlined text-lg">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs pt-1">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="admin-remember" checked class="rounded text-[#9d3c5e] focus:ring-[#9d3c5e]">
+                <span class="text-[#544246]">Ingat sesi masuk ini</span>
+              </label>
+            </div>
+
+            <button type="submit" id="btn-login-submit" class="w-full py-3.5 px-6 rounded-full bg-[#9d3c5e] hover:bg-[#85304e] text-white text-xs font-bold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer mt-2">
+              <span>Masuk ke Dashboard Admin</span>
+              <span class="material-symbols-outlined text-base">login</span>
+            </button>
+          </form>
+
+          <!-- Kredensial Demo untuk Penguji -->
+          <div class="p-4 rounded-2xl bg-[#c1ebdf]/30 border border-[#3f665c]/20 text-xs text-[#3f665c] space-y-1">
+            <span class="font-bold flex items-center gap-1">
+              <span class="material-symbols-outlined text-sm">info</span> Kredensial Demo Evaluator:
+            </span>
+            <p class="text-[11px]">Email: <code class="bg-white px-1.5 py-0.5 rounded font-mono font-bold">admin@skincareku.id</code></p>
+            <p class="text-[11px]">Password: <code class="bg-white px-1.5 py-0.5 rounded font-mono font-bold">admin123</code></p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../assets/js/admin-auth.js"></script>
+  <script>
+    // Cek jika sudah login, langsung ke dashboard
+    redirectIfAlreadyLoggedIn();
+
+    function togglePasswordVisibility() {
+      const pwdInput = document.getElementById('admin-password');
+      const icon = document.getElementById('pwd-icon');
+      if (pwdInput.type === 'password') {
+        pwdInput.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        pwdInput.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    const form = document.getElementById('admin-login-form');
+    const alertBox = document.getElementById('login-alert');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alertBox.classList.add('hidden');
+
+      const id = document.getElementById('admin-identifier').value;
+      const pwd = document.getElementById('admin-password').value;
+      const remember = document.getElementById('admin-remember').checked;
+
+      const result = handleAdminLogin(id, pwd, remember);
+
+      if (result.success) {
+        alertBox.className = 'px-4 py-3 rounded-xl text-xs font-semibold flex items-center gap-2 bg-[#dcfce7] text-[#166534] border border-[#bbf7d0]';
+        alertBox.innerHTML = `<span class="material-symbols-outlined text-base">check_circle</span> <span>${result.message}</span>`;
+        alertBox.classList.remove('hidden');
+
+        setTimeout(() => {
+          window.location.replace('dashboard.html');
+        }, 500);
+      } else {
+        alertBox.className = 'px-4 py-3 rounded-xl text-xs font-semibold flex items-center gap-2 bg-[#fee2e2] text-[#991b1b] border border-[#fecaca]';
+        alertBox.innerHTML = `<span class="material-symbols-outlined text-base">error</span> <span>${result.message}</span>`;
+        alertBox.classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>

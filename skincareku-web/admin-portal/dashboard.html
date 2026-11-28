@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin &amp; POS Klinik — Skincareku</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#9d3c5e',
+            'primary-dark': '#6b1d2f',
+            'primary-light': '#ffd9e1',
+            secondary: '#3f665c',
+            'secondary-light': '#c1ebdf',
+            background: '#fdf9f3',
+            surface: '#ffffff'
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'Georgia', 'serif'],
+            body: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+
+  <!-- Core & Admin Styling -->
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+
+  <!--
+    ==========================================================================
+    CATATAN ARSITEKTUR KEAMANAN:
+    Area portal admin ini sengaja diisolasi di sub-direktori `/admin-portal/`
+    agar tidak terhubung ke navigasi publik pengguna.
+    Pada lingkungan produksi, URL `/admin-portal/*` wajib diproteksi menggunakan
+    autentikasi sisi server (JWT/Session Cookie) dan pembatasan firewall/IP.
+    ==========================================================================
+  -->
+</head>
+<body class="admin-shell font-body selection:bg-[#ffd9e1] selection:text-[#9d3c5e]">
+
+  <!-- ===================================================================== -->
+  <!-- TOP ADMIN HEADER BAR                                                  -->
+  <!-- ===================================================================== -->
+  <header class="admin-header sticky top-0 z-30 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <!-- Left: Logo & Clinic Title -->
+      <div class="flex items-center gap-3.5">
+        <div class="w-10 h-10 rounded-full bg-[#fbf0f4] border border-[#dac0c5]/50 flex items-center justify-center p-1.5 shrink-0">
+          <img src="../assets/images/logo-skincareku.png" alt="Logo Skincareku" class="w-full h-full object-contain mix-blend-multiply">
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-headline text-xl font-bold text-[#6b1d2f] leading-none">Skincareku</h1>
+            <span class="text-[10px] font-bold bg-[#ffd9e1] text-[#9d3c5e] px-2 py-0.2 rounded-full uppercase">Backoffice</span>
+          </div>
+          <span id="admin-clinic-name" class="text-[11px] font-medium text-[#544246] block mt-0.5">
+            Skincareku Klinik Jakarta Selatan
+          </span>
+        </div>
+      </div>
+
+      <!-- Right: Doctor Profile & Logout -->
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white border border-[#dac0c5]/40 text-xs">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <span id="admin-doctor-name" class="font-bold text-[#1c1c18]">Dr. Audrey Claire</span>
+          <span class="text-[#877276] text-[11px]">• Dokter PIC</span>
+        </div>
+
+        <button onclick="handleAdminLogout()" class="px-3.5 py-1.5 rounded-full bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold border border-red-200 transition-colors flex items-center gap-1.5 cursor-pointer" title="Keluar dari Portal Admin">
+          <span class="material-symbols-outlined text-base">logout</span>
+          <span class="hidden sm:inline">Keluar</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs Bar -->
+    <div class="border-t border-[#dac0c5]/30 bg-white/70 backdrop-blur-xs">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-2 flex items-center gap-2 overflow-x-auto custom-scrollbar">
+        <button data-tab="overview" class="admin-nav-tab active bg-[#9d3c5e] text-white flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-sm">dashboard</span>
+          <span>Overview &amp; Analisis ABC</span>
+        </button>
+
+        <button data-tab="kasir" class="admin-nav-tab bg-white text-[#544246] flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-sm">point_of_sale</span>
+          <span>Kasir POS Baru</span>
+        </button>
+
+        <button data-tab="katalog" class="admin-nav-tab bg-white text-[#544246] flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-sm">inventory_2</span>
+          <span>Katalog Stok Inventaris</span>
+        </button>
+
+        <button data-tab="transaksi" class="admin-nav-tab bg-white text-[#544246] flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-sm">receipt_long</span>
+          <span>Riwayat Penjualan</span>
+        </button>
+
+        <button data-tab="audit" class="admin-nav-tab bg-white text-[#544246] flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-sm">history</span>
+          <span>Audit Log Aktivitas</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-6 space-y-6">
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: OVERVIEW & ANALISIS INVENTARIS (ABC & KATEGORI)             -->
+    <!-- =================================================================== -->
+    <section data-admin-view="overview" class="space-y-6">
+      <!-- 4 Ringkasan Metrik Hari Ini -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Metrik 1: Omset Hari Ini -->
+        <div class="bg-white rounded-2xl p-5 border border-[#dac0c5]/40 shadow-xs">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#544246]">Omset Kasir Hari Ini</span>
+            <span class="p-1.5 rounded-lg bg-[#ffd9e1]/50 text-[#9d3c5e] material-symbols-outlined text-base">payments</span>
+          </div>
+          <p id="metric-today-revenue" class="font-headline text-2xl font-bold text-[#9d3c5e] mt-2">Rp 0</p>
+          <p id="metric-today-tx-count" class="text-[11px] text-[#877276] mt-1">0 Transaksi Lunas</p>
+        </div>
+
+        <!-- Metrik 2: Estimasi Laba -->
+        <div class="bg-white rounded-2xl p-5 border border-[#dac0c5]/40 shadow-xs">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#544246]">Estimasi Laba Kotor</span>
+            <span class="p-1.5 rounded-lg bg-[#c1ebdf]/60 text-[#3f665c] material-symbols-outlined text-base">trending_up</span>
+          </div>
+          <p id="metric-today-profit" class="font-headline text-2xl font-bold text-[#3f665c] mt-2">Rp 0</p>
+          <p class="text-[11px] text-[#877276] mt-1">Margin bersih dari HPP</p>
+        </div>
+
+        <!-- Metrik 3: Total Stok Gudang -->
+        <div class="bg-white rounded-2xl p-5 border border-[#dac0c5]/40 shadow-xs">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#544246]">Total Stok Fisik</span>
+            <span class="p-1.5 rounded-lg bg-[#ebe8e2] text-[#1c1c18] material-symbols-outlined text-base">inventory</span>
+          </div>
+          <p id="metric-total-stock" class="font-headline text-2xl font-bold text-[#1c1c18] mt-2">0 Pcs</p>
+          <p class="text-[11px] text-[#877276] mt-1">Tersimpan di gudang klinik</p>
+        </div>
+
+        <!-- Metrik 4: SKU Menipis -->
+        <div class="bg-white rounded-2xl p-5 border border-[#dac0c5]/40 shadow-xs">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#544246]">Peringatan Inventaris</span>
+            <span class="p-1.5 rounded-lg bg-red-100 text-red-600 material-symbols-outlined text-base">warning</span>
+          </div>
+          <p id="metric-fast-empty-count" class="font-headline text-2xl font-bold text-red-600 mt-2">0 SKU Cepat Habis</p>
+          <p class="text-[11px] text-red-500 mt-1">Sisa estimasi &le; 7 hari penjualan</p>
+        </div>
+      </div>
+
+      <!-- Grid 2 Kolom: Donut Distribusi Kategori & Klasifikasi ABC -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: Donut / Bar Chart Distribusi Kategori (5 cols) -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-[#dac0c5]/40 shadow-xs space-y-4">
+          <div class="flex items-center justify-between border-b border-[#dac0c5]/30 pb-3">
+            <div>
+              <h3 class="font-headline text-lg font-bold text-[#1c1c18]">Distribusi Stok Produk</h3>
+              <span class="text-[11px] text-[#877276]">Proporsi stok berdasarkan kategori produk</span>
+            </div>
+            <!-- Mode Toggle -->
+            <div class="flex gap-1 bg-[#f7f3ed] p-1 rounded-full border border-[#dac0c5]/30">
+              <button id="btn-chart-donut" onclick="setChartVisualMode('donut')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#9d3c5e] text-white cursor-pointer">Donat</button>
+              <button id="btn-chart-bar" onclick="setChartVisualMode('bar')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#f7f3ed] text-[#544246] hover:bg-[#ebe8e2] cursor-pointer">Batang</button>
+            </div>
+          </div>
+
+          <!-- Chart Display -->
+          <div id="category-chart-display" class="py-4"></div>
+
+          <!-- Legend -->
+          <div id="category-chart-legend" class="space-y-2 pt-2 border-t border-[#dac0c5]/20"></div>
+        </div>
+
+        <!-- Right: Analisis ABC Inventaris (7 cols) -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-[#dac0c5]/40 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between border-b border-[#dac0c5]/30 pb-3 gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="font-headline text-lg font-bold text-[#1c1c18]">Klasifikasi ABC Inventaris</h3>
+                <span class="text-[10px] font-bold bg-[#3f665c] text-white px-2 py-0.2 rounded-full">Prinsip Pareto</span>
+              </div>
+              <span class="text-[11px] text-[#877276]">Pengelompokan SKU prioritas berdasarkan kontribusi nilai finansial</span>
+            </div>
+
+            <!-- Metric Toggle: Nilai Stok vs Nilai Penjualan -->
+            <div class="flex gap-1 bg-[#f7f3ed] p-1 rounded-full border border-[#dac0c5]/30">
+              <button id="btn-abc-stock" onclick="setAbcMetricMode('stock')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#3f665c] text-white cursor-pointer">Nilai Stok</button>
+              <button id="btn-abc-sales" onclick="setAbcMetricMode('sales')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#f7f3ed] text-[#544246] hover:bg-[#ebe8e2] cursor-pointer">Penjualan</button>
+            </div>
+          </div>
+
+          <!-- Dynamic ABC Container -->
+          <div id="abc-analysis-container" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: KASIR POINT OF SALE (POS)                                   -->
+    <!-- =================================================================== -->
+    <section data-admin-view="kasir" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: Product Grid for Cashier (7 cols) -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-[#dac0c5]/40 shadow-xs space-y-4">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 border-b border-[#dac0c5]/30 pb-3">
+            <div>
+              <h3 class="font-headline text-lg font-bold text-[#1c1c18]">Daftar Produk Kasir</h3>
+              <span class="text-[11px] text-[#877276]">Ketuk produk untuk memasukkan ke keranjang transaksi</span>
+            </div>
+            <!-- POS Search -->
+            <div class="relative w-full sm:w-64">
+              <input type="text" id="pos-search-input" placeholder="Cari nama atau SKU..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-[#f7f3ed] border border-[#dac0c5]/50 text-xs text-[#1c1c18] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#9d3c5e]">
+              <span class="material-symbols-outlined absolute left-2.5 top-2.5 text-[#877276] text-base">search</span>
+            </div>
+          </div>
+
+          <div id="pos-products-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[580px] overflow-y-auto custom-scrollbar p-1"></div>
+        </div>
+
+        <!-- Right: POS Receipt & Checkout Terminal (5 cols) -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-[#dac0c5]/40 shadow-xs space-y-4 sticky top-28">
+          <div class="flex items-center justify-between border-b border-[#dac0c5]/30 pb-3">
+            <div>
+              <h3 class="font-headline text-lg font-bold text-[#1c1c18]">Keranjang Kasir</h3>
+              <span class="text-[11px] text-[#877276]">Detail transaksi pelanggan klinik</span>
+            </div>
+            <span id="pos-cart-count" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#ffd9e1] text-[#9d3c5e]">0 Item</span>
+          </div>
+
+          <!-- Customer Name & Payment Input -->
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <div class="col-span-2">
+              <label class="block text-[11px] font-bold text-[#1c1c18] mb-1">Nama Pelanggan / Pasien</label>
+              <input type="text" id="pos-customer-name" value="Pelanggan Umum" class="w-full px-3 py-2 rounded-xl bg-[#f7f3ed] border border-[#dac0c5]/50 text-xs text-[#1c1c18] font-semibold focus:bg-white focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-[#1c1c18] mb-1">Metode Bayar</label>
+              <select id="pos-payment-method" class="w-full px-3 py-2 rounded-xl bg-[#f7f3ed] border border-[#dac0c5]/50 text-xs font-semibold text-[#1c1c18]">
+                <option value="QRIS">QRIS</option>
+                <option value="Tunai">Tunai</option>
+                <option value="Transfer BCA">Transfer BCA</option>
+                <option value="Cicilan Klinik">Cicilan Klinik</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-[#1c1c18] mb-1">Status Pembayaran</label>
+              <select id="pos-payment-status" class="w-full px-3 py-2 rounded-xl bg-[#f7f3ed] border border-[#dac0c5]/50 text-xs font-semibold text-[#1c1c18]">
+                <option value="LUNAS">LUNAS</option>
+                <option value="BELUM BAYAR">BELUM BAYAR</option>
+                <option value="BELUM LUNAS">BELUM LUNAS</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Cart Items Container -->
+          <div id="pos-cart-items" class="space-y-2 max-h-56 overflow-y-auto custom-scrollbar pr-1 border-t border-b border-[#dac0c5]/30 py-3"></div>
+
+          <!-- Total Calculation -->
+          <div class="space-y-1.5 text-xs text-[#544246]">
+            <div class="flex justify-between">
+              <span>Subtotal Kasir</span>
+              <span id="pos-cart-subtotal" class="font-bold text-[#1c1c18]">Rp 0</span>
+            </div>
+            <div class="flex justify-between text-sm font-bold pt-2 border-t border-[#dac0c5]/30">
+              <span class="text-[#1c1c18]">Total Pembayaran</span>
+              <span id="pos-cart-total" class="font-headline text-lg text-[#9d3c5e]">Rp 0</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex gap-2 pt-2">
+            <button onclick="clearPosCart()" class="px-4 py-3 rounded-full border border-red-300 text-red-600 hover:bg-red-50 text-xs font-bold transition-colors cursor-pointer">
+              Batal
+            </button>
+            <button onclick="processPosTransaction()" id="btn-process-pos" disabled class="flex-1 py-3 px-6 rounded-full bg-[#9d3c5e] hover:bg-[#85304e] disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">
+              <span class="material-symbols-outlined text-base">print</span>
+              <span>Proses Transaksi &amp; Struk</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: KATALOG STOK INVENTARIS & MANAGEMENT                       -->
+    <!-- =================================================================== -->
+    <section data-admin-view="katalog" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-6 border border-[#dac0c5]/40 shadow-xs space-y-4">
+        <!-- Toolbar -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#dac0c5]/30 pb-4">
+          <div>
+            <h3 class="font-headline text-lg font-bold text-[#1c1c18]">Manajemen Stok &amp; Produk</h3>
+            <span class="text-[11px] text-[#877276]">Pantau kapasitas gudang, sisa hari pakai, dan penyesuaian SKU</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Search -->
+            <div class="relative w-full sm:w-60">
+              <input type="text" id="catalog-search-input" placeholder="Cari SKU atau nama..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-[#f7f3ed] border border-[#dac0c5]/50 text-xs text-[#1c1c18] focus:bg-white focus:outline-none">
+              <span class="material-symbols-outlined absolute left-2.5 top-2.5 text-[#877276] text-base">search</span>
+            </div>
+
+            <!-- Kategori Dropdown -->
+            <select id="catalog-category-select" class="px-3 py-2 rounded-xl bg-[#f7f3ed] border border-[#dac0c5]/50 text-xs font-semibold text-[#1c1c18]">
+              <option value="Semua">Semua Kategori</option>
+              <option value="Serum & Essence">Serum &amp; Essence</option>
+              <option value="Moisturizer & Krim">Moisturizer &amp; Krim</option>
+              <option value="Sunscreen & Proteksi">Sunscreen &amp; Proteksi</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Filter Chips -->
+        <div class="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-1">
+          <button data-stock-chip="all" onclick="setCatalogStockFilter('all')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#9d3c5e] text-white cursor-pointer shrink-0">
+            Semua SKU
+          </button>
+          <button data-stock-chip="fast-empty" onclick="setCatalogStockFilter('fast-empty')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-[#dac0c5]/50 text-[#544246] hover:border-[#9d3c5e] cursor-pointer shrink-0">
+            Cepat Habis (&le; 7 Hari)
+          </button>
+          <button data-stock-chip="low-stock" onclick="setCatalogStockFilter('low-stock')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-[#dac0c5]/50 text-[#544246] hover:border-[#9d3c5e] cursor-pointer shrink-0">
+            Stok Menipis (&le; 15 Pcs)
+          </button>
+          <button data-stock-chip="class-a" onclick="setCatalogStockFilter('class-a')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-[#dac0c5]/50 text-[#544246] hover:border-[#9d3c5e] cursor-pointer shrink-0">
+            Kelas A
+          </button>
+          <button data-stock-chip="class-b" onclick="setCatalogStockFilter('class-b')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-[#dac0c5]/50 text-[#544246] hover:border-[#9d3c5e] cursor-pointer shrink-0">
+            Kelas B
+          </button>
+          <button data-stock-chip="class-c" onclick="setCatalogStockFilter('class-c')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-[#dac0c5]/50 text-[#544246] hover:border-[#9d3c5e] cursor-pointer shrink-0">
+            Kelas C
+          </button>
+        </div>
+
+        <!-- Table Responsive -->
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#dac0c5]/40 text-[11px] font-bold uppercase tracking-wider text-[#877276] bg-[#f7f3ed]/60">
+                <th class="py-3 px-4">Produk &amp; SKU</th>
+                <th class="py-3 px-4">Kategori</th>
+                <th class="py-3 px-4">Klasifikasi</th>
+                <th class="py-3 px-4">Harga / HPP</th>
+                <th class="py-3 px-4">Stok / Kapasitas</th>
+                <th class="py-3 px-4 text-center">Terjual</th>
+                <th class="py-3 px-4 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="catalog-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: RIWAYAT TRANSAKSI PENJUALAN                                 -->
+    <!-- =================================================================== -->
+    <section data-admin-view="transaksi" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-6 border border-[#dac0c5]/40 shadow-xs space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#dac0c5]/30 pb-4">
+          <div>
+            <h3 class="font-headline text-lg font-bold text-[#1c1c18]">Riwayat Transaksi Penjualan</h3>
+            <span class="text-[11px] text-[#877276]">Daftar transaksi kasir klinik &amp; cetak ulang struk termal</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="relative w-full sm:w-60">
+              <input type="text" id="tx-search-input" placeholder="Cari struk atau nama..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-[#f7f3ed] border border-[#dac0c5]/50 text-xs text-[#1c1c18] focus:bg-white focus:outline-none">
+              <span class="material-symbols-outlined absolute left-2.5 top-2.5 text-[#877276] text-base">search</span>
+            </div>
+
+            <select id="tx-status-select" class="px-3 py-2 rounded-xl bg-[#f7f3ed] border border-[#dac0c5]/50 text-xs font-semibold text-[#1c1c18]">
+              <option value="LUNAS">Status: Lunas</option>
+              <option value="BELUM BAYAR">Status: Belum Bayar</option>
+              <option value="BELUM LUNAS">Status: Belum Lunas</option>
+              <option value="BATAL">Status: Batal</option>
+            </select>
+
+            <select id="tx-period-select" class="px-3 py-2 rounded-xl bg-[#f7f3ed] border border-[#dac0c5]/50 text-xs font-semibold text-[#1c1c18]">
+              <option value="HARIAN">Periode: Harian</option>
+              <option value="MINGGUAN">Periode: Mingguan</option>
+              <option value="BULANAN">Periode: Bulanan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#dac0c5]/40 text-[11px] font-bold uppercase tracking-wider text-[#877276] bg-[#f7f3ed]/60">
+                <th class="py-3 px-4">No. Struk</th>
+                <th class="py-3 px-4">Pelanggan</th>
+                <th class="py-3 px-4">Waktu</th>
+                <th class="py-3 px-4">Rincian Produk</th>
+                <th class="py-3 px-4">Total</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-right">Struk</th>
+              </tr>
+            </thead>
+            <tbody id="transactions-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 5: AUDIT LOG AKTIVITAS                                         -->
+    <!-- =================================================================== -->
+    <section data-admin-view="audit" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-6 border border-[#dac0c5]/40 shadow-xs space-y-4">
+        <div class="border-b border-[#dac0c5]/30 pb-3">
+          <h3 class="font-headline text-lg font-bold text-[#1c1c18]">Log Audit Inventaris &amp; Mutasi</h3>
+          <span class="text-[11px] text-[#877276]">Catatan riwayat modifikasi stok, transaksi kasir, dan penyesuaian data</span>
+        </div>
+
+        <div id="audit-logs-container" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS (QUICK STOCK, FULL EDIT, THERMAL RECEIPT)                     -->
+  <!-- ===================================================================== -->
+
+  <!-- MODAL QUICK STOCK (+ / -) -->
+  <div id="quick-stock-modal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#dac0c5]/40 space-y-4">
+      <div class="flex items-center justify-between border-b border-[#dac0c5]/30 pb-3">
+        <h4 class="font-headline text-base font-bold text-[#1c1c18]">Penyesuaian Cepat Stok</h4>
+        <button onclick="closeQuickStockModal()" class="text-[#877276] hover:text-[#1c1c18] cursor-pointer">
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+      </div>
+
+      <div>
+        <span id="quick-stock-prod-name" class="font-bold text-xs text-[#9d3c5e] block">Nama Produk</span>
+        <span id="quick-stock-current" class="text-xs text-[#544246] block mt-0.5">Stok Saat Ini: 0 Pcs</span>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-[#1c1c18] mb-1">Jumlah Perubahan (Pcs)</label>
+        <input type="number" id="quick-stock-delta-input" min="1" value="10" class="w-full px-3.5 py-2.5 rounded-xl bg-[#f7f3ed] border border-[#dac0c5]/50 text-xs font-bold text-[#1c1c18]">
+      </div>
+
+      <div class="flex gap-2 pt-2">
+        <button onclick="applyQuickStockAdjustment('subtract')" class="flex-1 py-2.5 px-4 rounded-full bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1">
+          <span class="material-symbols-outlined text-sm">remove</span>
+          <span>Kurangi Stok</span>
+        </button>
+        <button onclick="applyQuickStockAdjustment('add')" class="flex-1 py-2.5 px-4 rounded-full bg-[#3f665c] hover:bg-[#274e45] text-white text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1">
+          <span class="material-symbols-outlined text-sm">add</span>
+          <span>Tambah Restok</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL FULL EDIT PRODUCT -->
+  <div id="edit-product-modal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-[#dac0c5]/40 space-y-4 max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between border-b border-[#dac0c5]/30 pb-3">
+        <h4 class="font-headline text-lg font-bold text-[#1c1c18]">Edit Master Data Produk</h4>
+        <button onclick="closeEditProductModal()" class="text-[#877276] hover:text-[#1c1c18] cursor-pointer">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+
+      <form id="edit-product-form" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-[#1c1c18] mb-1">Nama Produk</label>
+          <input type="text" id="edit-prod-name" required class="w-full px-3 py-2 rounded-xl bg-[#f7f3ed] border border-[#dac0c5]/50 text-xs text-[#1c1c18]">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-[#1c1c18] mb-1">SKU Produk</label>
+            <input type="text" id="edit-prod-sku" required class="w-full px-3 py-2 rounded-xl bg-[#f7f3ed] border border-[#dac0c5]/50 text-xs font-mono text-[#1c1c18]">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#1c1c18] mb-1">Kategori</label>
+            <select id="edit-prod-category" class="w-full px-3 py-2 rounded-xl bg-[#f7f3ed] border border-[#dac0c5]/50 text-xs text-[#1c1c18]">
+              <option value="Serum & Essence">Serum &amp; Essence</option>
+              <option value="Moisturizer & Krim">Moisturizer &amp; Krim</option>
+              <option value="Sunscreen & Proteksi">Sunscreen &amp; Proteksi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-[#1c1c18] mb-1">Harga Jual (Rp)</label>
+            <input type="number" id="edit-prod-price" required class="w-full px-3 py-2 rounded-xl bg-[#f7f3ed] border border-[#dac0c5]/50 text-xs text-[#1c1c18]">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#1c1c18] mb-1">Harga Pokok / HPP (Rp)</label>
+            <input type="number" id="edit-prod-cost-price" required class="w-full px-3 py-2 rounded-xl bg-[#f7f3ed] border border-[#dac0c5]/50 text-xs text-[#1c1c18]">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-[#1c1c18] mb-1">Stok Fisik</label>
+            <input type="number" id="edit-prod-stock" required class="w-full px-3 py-2 rounded-xl bg-[#f7f3ed] border border-[#dac0c5]/50 text-xs text-[#1c1c18]">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#1c1c18] mb-1">Maks. Kapasitas</label>
+            <input type="number" id="edit-prod-max-cap" required class="w-full px-3 py-2 rounded-xl bg-[#f7f3ed] border border-[#dac0c5]/50 text-xs text-[#1c1c18]">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#1c1c18] mb-1">Kelas ABC</label>
+            <select id="edit-prod-abc" class="w-full px-3 py-2 rounded-xl bg-[#f7f3ed] border border-[#dac0c5]/50 text-xs font-bold text-[#1c1c18]">
+              <option value="A">Kelas A</option>
+              <option value="B">Kelas B</option>
+              <option value="C">Kelas C</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-3 border-t border-[#dac0c5]/30">
+          <button type="button" onclick="closeEditProductModal()" class="flex-1 py-2.5 rounded-full border border-[#dac0c5]/60 text-[#544246] text-xs font-bold">
+            Batal
+          </button>
+          <button type="submit" class="flex-1 py-2.5 rounded-full bg-[#9d3c5e] hover:bg-[#85304e] text-white text-xs font-bold shadow transition-colors">
+            Simpan Perubahan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL THERMAL RECEIPT & PRINT PREVIEW -->
+  <div id="receipt-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-[#f7f3ed] rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-[#dac0c5]/50 space-y-4">
+      <div class="flex items-center justify-between no-print border-b border-[#dac0c5]/30 pb-2">
+        <span class="text-xs font-bold text-[#1c1c18] flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-base text-[#3f665c]">receipt</span>
+          <span>Pratinjau Struk Termal 80mm</span>
+        </span>
+        <button onclick="closeReceiptModal()" class="text-[#877276] hover:text-[#1c1c18] cursor-pointer">
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+      </div>
+
+      <!-- Kertas Struk -->
+      <div id="receipt-thermal-paper" class="receipt-paper p-5 rounded-md text-xs"></div>
+
+      <!-- Aksi Cetak -->
+      <div class="flex gap-2 no-print pt-2">
+        <button onclick="closeReceiptModal()" class="flex-1 py-2.5 rounded-full border border-[#dac0c5]/60 text-xs font-bold text-[#544246]">
+          Tutup
+        </button>
+        <button onclick="printActiveReceipt()" class="flex-1 py-2.5 rounded-full bg-[#3f665c] hover:bg-[#274e45] text-white text-xs font-bold shadow flex items-center justify-center gap-1.5">
+          <span class="material-symbols-outlined text-sm">print</span>
+          <span>Cetak Struk</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../assets/js/admin-data.js"></script>
+  <script src="../assets/js/admin-auth.js"></script>
+  <script src="../assets/js/admin-app.js"></script>
+
+</body>
+</html>

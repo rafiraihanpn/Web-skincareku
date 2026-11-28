@@ -1,0 +1,67 @@
+/* Custom Typography & Theme Tokens Skincareku */
+:root {
+  --bg-ivory: #fdf9f3;
+  --surface-low: #f7f3ed;
+  --primary-rose: #9d3c5e;
+  --primary-maroon: #6b1d2f;
+  --secondary-sage: #3f665c;
+  --text-dark: #1c1c18;
+  --text-muted: #544246;
+  --border-rose: rgba(218, 192, 197, 0.45);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-ivory);
+  color: var(--text-dark);
+  padding-bottom: 88px; /* Ruang aman untuk Bottom Navigation */
+}
+
+.font-headline {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Efek kartu lembut */
+.dewy-card {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.dewy-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -8px rgba(157, 60, 94, 0.14);
+}
+
+/* Scrollbar halus */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #dac0c5;
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Animasi transisi tampilan & modal */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.22s ease-out forwards;
+}

@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Produk — Skincareku</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#9d3c5e',
+            'primary-dark': '#6b1d2f',
+            'primary-light': '#ffd9e1',
+            secondary: '#3f665c',
+            'secondary-light': '#c1ebdf',
+            background: '#fdf9f3',
+            surface: '#ffffff'
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'Georgia', 'serif'],
+            body: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+
+  <!-- Core & User Custom CSS -->
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/user.css">
+</head>
+<body class="bg-[#fdf9f3] text-[#1c1c18] font-body selection:bg-[#ffd9e1] selection:text-[#9d3c5e]">
+
+  <!-- Top Announcement Bar -->
+  <aside aria-label="Pengumuman promo" class="bg-[#9d3c5e] text-white text-center py-2 px-4 text-xs tracking-wide relative z-50 font-medium">
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-2">
+      <span class="material-symbols-outlined text-sm">local_shipping</span>
+      <span>
+        Gratis Ongkir ke Seluruh Indonesia min. belanja Rp150.000 ✨ Gunakan voucher:
+        <button onclick="copyVoucherCode('KULITSEHAT')" class="underline tracking-wider font-bold hover:text-[#ffd9e1] cursor-pointer inline-flex items-center gap-1">
+          KULITSEHAT <span class="material-symbols-outlined text-xs">content_copy</span>
+        </button>
+      </span>
+    </div>
+  </aside>
+
+  <!-- Navbar Pelanggan (NO ADMIN LINK) -->
+  <header class="user-header">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between h-20 gap-6">
+      <a href="index.html" class="flex items-center gap-3 group text-left">
+        <div class="w-11 h-11 rounded-full bg-[#fbf0f4] border border-[#dac0c5]/50 flex items-center justify-center p-1.5 overflow-hidden group-hover:scale-105 transition-transform duration-200">
+          <img src="assets/images/logo-skincareku.png" alt="Logo Skincareku" class="w-full h-full object-contain mix-blend-multiply">
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-2xl font-bold text-[#9d3c5e] tracking-tight leading-none">Skincareku</span>
+          <span class="text-[10px] tracking-widest text-[#877276] uppercase font-bold mt-1">Botanical &amp; Clinical</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-xs font-semibold">
+        <a href="index.html" class="text-[#544246] hover:text-[#9d3c5e] transition-colors pb-1">Beranda</a>
+        <a href="katalog.html" class="text-[#544246] hover:text-[#9d3c5e] transition-colors pb-1">Semua Produk</a>
+        <a href="kenali-kulit.html" class="text-[#544246] hover:text-[#9d3c5e] transition-colors pb-1 flex items-center gap-1.5">
+          <span>Kenali Jenis Kulitmu</span>
+          <span class="w-2 h-2 rounded-full bg-[#9d3c5e] animate-ping"></span>
+        </a>
+        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="text-[#544246] hover:text-[#9d3c5e] transition-colors pb-1 flex items-center gap-1.5">
+          <span>Konsultasi</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#3f665c]"></span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="openWishlistDrawer()" aria-label="Buka Wishlist" class="p-2.5 rounded-full hover:bg-[#f7f3ed] text-[#544246] hover:text-[#9d3c5e] transition-colors relative cursor-pointer" title="Produk Disimpan">
+          <span class="material-symbols-outlined text-xl">favorite</span>
+          <span class="wishlist-badge-count absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] bg-[#3f665c] text-white text-[10px] font-bold rounded-full items-center justify-center px-1" style="display: none;">0</span>
+        </button>
+
+        <button onclick="openCartDrawer()" aria-label="Buka Keranjang Belanja" class="p-2.5 rounded-full hover:bg-[#f7f3ed] text-[#544246] hover:text-[#9d3c5e] transition-colors relative cursor-pointer" title="Keranjang Belanja">
+          <span class="material-symbols-outlined text-xl">shopping_bag</span>
+          <span class="cart-badge-count absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] bg-[#9d3c5e] text-white text-[10px] font-bold rounded-full items-center justify-center px-1" style="display: none;">0</span>
+        </button>
+
+        <button id="mobile-menu-toggle" class="md:hidden p-2.5 rounded-full hover:bg-[#f7f3ed] text-[#544246] cursor-pointer">
+          <span class="material-symbols-outlined text-2xl">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu-dropdown" class="hidden md:hidden px-6 py-4 bg-[#fdf9f3] border-t border-[#dac0c5]/40 space-y-2 text-xs font-semibold">
+      <a href="index.html" class="block p-2.5 rounded-xl hover:bg-[#f7f3ed] text-[#544246]">Beranda</a>
+      <a href="katalog.html" class="block p-2.5 rounded-xl hover:bg-[#f7f3ed] text-[#544246]">Semua Produk</a>
+      <a href="kenali-kulit.html" class="block p-2.5 rounded-xl hover:bg-[#f7f3ed] text-[#544246]">Kenali Jenis Kulitmu</a>
+      <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="block p-2.5 rounded-xl hover:bg-[#f7f3ed] text-[#3f665c]">Konsultasi WhatsApp</a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 md:px-12 pt-6 pb-20">
+    <!-- Breadcrumbs -->
+    <nav class="flex items-center space-x-2 text-xs text-[#877276] mb-6 flex-wrap">
+      <a href="index.html" class="hover:text-[#9d3c5e] transition-colors flex items-center gap-1">
+        <span class="material-symbols-outlined text-sm">home</span> Beranda
+      </a>
+      <span class="text-[#dac0c5]">/</span>
+      <a href="katalog.html" class="hover:text-[#9d3c5e] transition-colors">Katalog Produk</a>
+      <span class="text-[#dac0c5]">/</span>
+      <span id="pdp-crumb-category" class="capitalize text-[#544246]">Serum</span>
+      <span class="text-[#dac0c5]">/</span>
+      <span id="pdp-crumb-title" class="text-[#9d3c5e] font-bold truncate max-w-xs">Nama Produk</span>
+    </nav>
+
+    <!-- Main Product Detail (2 Columns) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pb-14 border-b border-[#dac0c5]/40">
+      <!-- Left Column: Photo Gallery (5 cols) -->
+      <div class="lg:col-span-5 space-y-4">
+        <!-- Main Stage Image -->
+        <div class="relative aspect-square rounded-3xl overflow-hidden bg-white border border-[#dac0c5]/50 shadow-md group">
+          <img id="pdp-main-image" src="" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+          
+          <div class="absolute top-4 left-4 flex flex-col gap-1.5 z-10">
+            <span id="pdp-badge" class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#9d3c5e] text-white shadow-sm">Best Seller</span>
+            <span id="pdp-discount-tag" class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-red-600 text-white shadow-sm" style="display: none;">Hemat 19%</span>
+          </div>
+
+          <button id="pdp-wishlist-btn" onclick="handlePdpWishlistToggle()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-xs flex items-center justify-center text-[#877276] hover:text-[#9d3c5e] shadow-md transition-all cursor-pointer" title="Simpan ke Wishlist">
+            <span class="material-symbols-outlined text-xl">favorite</span>
+          </button>
+
+          <!-- BPOM Watermark -->
+          <div class="absolute bottom-4 left-4 right-4 p-2.5 rounded-xl bg-white/90 backdrop-blur-md border border-[#dac0c5]/40 flex items-center justify-between text-xs text-[#1c1c18]">
+            <div class="flex items-center gap-1.5 font-semibold text-[#3f665c]">
+              <span class="material-symbols-outlined text-base">verified</span>
+              <span id="pdp-watermark-bpom">BPOM Resmi</span>
+            </div>
+            <span class="text-[10px] bg-[#c1ebdf] text-[#3f665c] font-bold px-2 py-0.5 rounded">100% Asli</span>
+          </div>
+        </div>
+
+        <!-- Thumbnail Strip -->
+        <div id="pdp-thumbnails" class="grid grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- Right Column: Product Info & Actions (7 cols) -->
+      <div class="lg:col-span-7 space-y-6">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span id="pdp-category-pill" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#fbf0f4] text-[#9d3c5e] border border-[#9d3c5e]/30">Serum &amp; Essence</span>
+            <div class="flex items-center text-amber-500">
+              <span class="material-symbols-outlined text-sm fill-icon">star</span>
+              <span id="pdp-rating" class="text-xs font-bold text-[#1c1c18] ml-1">4.9</span>
+              <span id="pdp-reviews-count" class="text-xs text-[#877276] ml-1">(1.240 ulasan)</span>
+            </div>
+          </div>
+
+          <h1 id="pdp-title" class="font-headline text-2xl sm:text-4xl font-bold text-[#1c1c18] leading-tight">
+            Radiance Revival Niacinamide 10% Serum
+          </h1>
+
+          <p id="pdp-rationale" class="text-xs text-[#3f665c] font-semibold mt-2 flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-base">spa</span>
+            <span>Rasional Klinis: Menghambat transfer melanosit untuk memudarkan noda PIH tanpa rasa perih.</span>
+          </p>
+
+          <!-- Price Display -->
+          <div class="flex items-baseline gap-3 mt-4 pt-4 border-t border-[#dac0c5]/30">
+            <span id="pdp-price" class="font-headline text-3xl sm:text-4xl font-bold text-[#9d3c5e]">Rp 129.000</span>
+            <span id="pdp-original-price" class="text-sm text-[#877276] line-through">Rp 159.000</span>
+            <span id="pdp-discount-badge" class="text-xs font-bold text-red-600 bg-red-50 border border-red-200 px-2 py-0.5 rounded">Hemat 19%</span>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <p id="pdp-desc" class="text-xs sm:text-sm text-[#544246] leading-relaxed">
+          Mencerahkan noda hitam membandel, memudarkan bekas jerawat, dan meratakan tekstur rona wajah dalam 14 hari pemakaian rutin.
+        </p>
+
+        <!-- Key Benefits -->
+        <div class="p-4 rounded-2xl bg-[#f7f3ed] border border-[#dac0c5]/40 space-y-2">
+          <span class="text-xs font-bold text-[#1c1c18] block uppercase tracking-wider">Manfaat Utama Formula:</span>
+          <ul id="pdp-benefits" class="space-y-1.5 text-xs text-[#544246]"></ul>
+        </div>
+
+        <!-- Size Variant -->
+        <div class="space-y-2">
+          <label class="text-xs font-bold text-[#1c1c18] block">Pilihan Kemasan:</label>
+          <div class="flex gap-2.5">
+            <button class="px-4 py-2 rounded-xl text-xs font-bold border-2 border-[#9d3c5e] bg-[#ffd9e1]/20 text-[#9d3c5e] shadow-xs cursor-pointer">
+              Standard Size (<span id="pdp-size-label">30ml</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Quantity & Action Buttons -->
+        <div class="pt-4 border-t border-[#dac0c5]/30 space-y-4">
+          <div class="flex items-center gap-4">
+            <span class="text-xs font-bold text-[#1c1c18]">Jumlah:</span>
+            <div class="flex items-center bg-white border border-[#dac0c5]/60 rounded-xl p-1 shadow-xs">
+              <button onclick="changePdpQty(-1)" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#1c1c18] hover:bg-[#f7f3ed] text-sm font-bold cursor-pointer">-</button>
+              <span id="pdp-qty-display" class="w-10 text-center text-xs font-bold text-[#1c1c18]">1</span>
+              <button onclick="changePdpQty(1)" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#1c1c18] hover:bg-[#f7f3ed] text-sm font-bold cursor-pointer">+</button>
+            </div>
+            <span class="text-[11px] text-[#3f665c] font-medium">Stok batch fresh tersedia</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <button onclick="handlePdpAddToCart()" class="flex-1 py-3.5 px-6 rounded-full border-2 border-[#9d3c5e] text-[#9d3c5e] hover:bg-[#fbf0f4] text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs">
+              <span class="material-symbols-outlined text-base">shopping_bag</span>
+              <span>Tambah ke Keranjang</span>
+            </button>
+
+            <button onclick="handlePdpBuyNow()" class="flex-1 py-3.5 px-6 rounded-full bg-[#9d3c5e] hover:bg-[#85304e] text-white text-xs font-bold transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+              <span class="material-symbols-outlined text-base">bolt</span>
+              <span>Beli Sekarang</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Assurance Pills -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[#dac0c5]/30 text-center">
+          <div class="p-2 rounded-xl bg-white border border-[#dac0c5]/30">
+            <span class="material-symbols-outlined text-base text-[#3f665c]">verified</span>
+            <span class="text-[10px] font-bold text-[#1c1c18] block mt-0.5">BPOM Resmi</span>
+          </div>
+          <div class="p-2 rounded-xl bg-white border border-[#dac0c5]/30">
+            <span class="material-symbols-outlined text-base text-[#3f665c]">eco</span>
+            <span class="text-[10px] font-bold text-[#1c1c18] block mt-0.5">100% Halal</span>
+          </div>
+          <div class="p-2 rounded-xl bg-white border border-[#dac0c5]/30">
+            <span class="material-symbols-outlined text-base text-[#9d3c5e]">cruelty_free</span>
+            <span class="text-[10px] font-bold text-[#1c1c18] block mt-0.5">Cruelty-Free</span>
+          </div>
+          <div class="p-2 rounded-xl bg-white border border-[#dac0c5]/30">
+            <span class="material-symbols-outlined text-base text-[#3f665c]">local_shipping</span>
+            <span class="text-[10px] font-bold text-[#1c1c18] block mt-0.5">Garansi Kirim</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabbed Detailed Information -->
+    <section class="py-12">
+      <!-- Tabs Header -->
+      <div class="flex border-b border-[#dac0c5]/40 overflow-x-auto custom-scrollbar">
+        <button onclick="switchPdpTab('cara-pakai')" id="tab-btn-cara-pakai" class="pdp-tab-btn active">
+          Cara Penggunaan
+        </button>
+        <button onclick="switchPdpTab('informasi')" id="tab-btn-informasi" class="pdp-tab-btn">
+          Informasi &amp; Bahan Aktif
+        </button>
+        <button onclick="switchPdpTab('komposisi')" id="tab-btn-komposisi" class="pdp-tab-btn">
+          Komposisi Lengkap
+        </button>
+        <button onclick="switchPdpTab('klaim')" id="tab-btn-klaim" class="pdp-tab-btn">
+          Klaim &amp; Sertifikasi
+        </button>
+      </div>
+
+      <!-- Tab 1: Cara Pakai -->
+      <div id="tab-content-cara-pakai" class="py-8 space-y-6">
+        <div class="bg-white rounded-2xl p-6 border border-[#dac0c5]/40 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#3f665c]">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#c1ebdf]/40">
+              <span class="material-symbols-outlined text-sm">schedule</span>
+              <span id="pdp-timing">Pagi (AM) &amp; Malam (PM)</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ebe8e2] text-[#544246]">
+              <span class="material-symbols-outlined text-sm">cycle</span>
+              <span id="pdp-frequency">Gunakan setiap hari setelah pembersihan wajah</span>
+            </span>
+          </div>
+
+          <h3 class="font-headline text-lg font-bold text-[#1c1c18]">Langkah Pengaplikasian yang Direkomendasikan</h3>
+          <ol id="pdp-usage-steps" class="space-y-3 text-xs text-[#544246] list-decimal list-inside"></ol>
+
+          <div class="p-3.5 rounded-xl bg-[#ffd9e1]/30 border border-[#9d3c5e]/30 flex items-start gap-2.5 text-xs text-[#544246]">
+            <span class="material-symbols-outlined text-base text-[#9d3c5e] mt-0.5">tips_and_updates</span>
+            <div>
+              <strong class="font-bold text-[#1c1c18]">Tips Dermatolog:</strong>
+              <span id="pdp-usage-tips" class="block mt-0.5">Lakukan patch test di rahang belakang selama 24 jam sebelum pemakaian awal.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Informasi & Bahan Aktif -->
+      <div id="tab-content-informasi" class="hidden py-8 space-y-6">
+        <div class="bg-white rounded-2xl p-6 border border-[#dac0c5]/40 shadow-xs space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-[#f7f3ed] border border-[#dac0c5]/30">
+              <span class="text-[10px] uppercase font-bold text-[#877276] block">Tekstur Formula</span>
+              <span id="pdp-info-texture" class="text-xs font-bold text-[#1c1c18] block mt-1">Watery-gel ringan, cepat meresap</span>
+            </div>
+            <div class="p-4 rounded-xl bg-[#f7f3ed] border border-[#dac0c5]/30">
+              <span class="text-[10px] uppercase font-bold text-[#877276] block">Tingkat pH Fisiologis</span>
+              <span id="pdp-info-ph" class="text-xs font-bold text-[#1c1c18] block mt-1">pH 5.2 - 5.8 (Seimbang mantel asam)</span>
+            </div>
+            <div class="p-4 rounded-xl bg-[#f7f3ed] border border-[#dac0c5]/30">
+              <span class="text-[10px] uppercase font-bold text-[#877276] block">Ideal Untuk Jenis Kulit</span>
+              <span id="pdp-info-suitable" class="text-xs font-bold text-[#1c1c18] block mt-1">Berminyak, Kombinasi, Kusam</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-headline text-lg font-bold text-[#1c1c18] mb-3">Formula Aktif &amp; Peran Klinis</h3>
+            <div class="p-4 rounded-xl bg-[#f7f3ed] border border-[#dac0c5]/30 text-xs text-[#544246] leading-relaxed">
+              <span id="pdp-active-ingredients-full">10% Niacinamide + Ceramide Complex + Alpha Arbutin</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Komposisi Lengkap (INCI) -->
+      <div id="tab-content-komposisi" class="hidden py-8">
+        <div class="bg-white rounded-2xl p-6 border border-[#dac0c5]/40 shadow-xs space-y-4">
+          <h3 class="font-headline text-lg font-bold text-[#1c1c18]">Daftar Bahan Lengkap (INCI List)</h3>
+          <p class="text-xs text-[#544246] leading-relaxed font-mono bg-[#f7f3ed] p-4 rounded-xl border border-[#dac0c5]/30">
+            Aqua, Niacinamide, Glycerin, Butylene Glycol, Centella Asiatica Extract, Ceramide NP, Ceramide AP, Ceramide EOP, Phytosphingosine, Cholesterol, Sodium Hyaluronate, Alpha-Arbutin, Allantoin, Panthenol, Camellia Sinensis Leaf Extract, Xanthan Gum, Carbomer, Phenoxyethanol, Ethylhexylglycerin, Disodium EDTA.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 text-xs text-[#3f665c] font-semibold">
+            <span>✓ Bebas Alkohol</span>
+            <span>✓ Bebas Pewangi Buatan</span>
+            <span>✓ Bebas Paraben</span>
+            <span>✓ Bebas Minyak Mineral</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Klaim & Sertifikasi -->
+      <div id="tab-content-klaim" class="hidden py-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-[#dac0c5]/40 flex items-start gap-3.5">
+            <span class="material-symbols-outlined text-2xl text-[#3f665c]">verified_user</span>
+            <div>
+              <h4 class="text-xs font-bold text-[#1c1c18]">Resmi Terdaftar BPOM RI</h4>
+              <p class="text-[11px] text-[#544246] mt-0.5">Lulus uji keamanan mikrobiologi, logam berat, dan uji stabilitas kosmetika.</p>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-[#dac0c5]/40 flex items-start gap-3.5">
+            <span class="material-symbols-outlined text-2xl text-[#3f665c]">spa</span>
+            <div>
+              <h4 class="text-xs font-bold text-[#1c1c18]">100% Halal LPPOM MUI</h4>
+              <p class="text-[11px] text-[#544246] mt-0.5">Diproduksi di fasilitas farmasi halal bebas kontaminasi najis dan turunan hewani.</p>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-[#dac0c5]/40 flex items-start gap-3.5">
+            <span class="material-symbols-outlined text-2xl text-[#9d3c5e]">science</span>
+            <div>
+              <h4 class="text-xs font-bold text-[#1c1c18]">Dermatologist Tested</h4>
+              <p class="text-[11px] text-[#544246] mt-0.5">Teruji tidak menimbulkan komedo (non-comedogenic) dan tidak memicu iritasi.</p>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-[#dac0c5]/40 flex items-start gap-3.5">
+            <span class="material-symbols-outlined text-2xl text-[#9d3c5e]">pregnant_woman</span>
+            <div>
+              <h4 class="text-xs font-bold text-[#1c1c18]">Aman Bumil &amp; Busui</h4>
+              <p class="text-[11px] text-[#544246] mt-0.5">Bebas retinoid keras, hidrokuinon, merkuri, dan asam salisilat dosis tinggi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Produk Serupa / Pelengkap -->
+    <section class="py-12 border-t border-[#dac0c5]/40">
+      <h2 class="font-headline text-2xl font-bold text-[#1c1c18] mb-6">Produk Pelengkap Terbaik</h2>
+      <div id="pdp-related-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+  </main>
+
+  <!-- Footer Pelanggan (NO ADMIN LINK) -->
+  <footer class="bg-white border-t border-[#dac0c5]/40 pt-16 pb-12 text-[#544246]">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div class="md:col-span-5 space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-[#fbf0f4] border border-[#dac0c5]/40 flex items-center justify-center p-1.5">
+            <img src="assets/images/logo-skincareku.png" alt="Logo Skincareku" class="w-full h-full object-contain mix-blend-multiply">
+          </div>
+          <span class="font-headline text-2xl font-bold text-[#9d3c5e]">Skincareku</span>
+        </div>
+        <p class="text-xs text-[#544246] leading-relaxed max-w-sm">
+          Platform perawatan kulit modern berbasis formula botani klinis bersertifikasi BPOM &amp; Halal MUI.
+        </p>
+      </div>
+
+      <div class="md:col-span-3 space-y-3 text-xs">
+        <h4 class="font-bold text-[#1c1c18] uppercase tracking-wider text-xs">Katalog &amp; Belanja</h4>
+        <ul class="space-y-2">
+          <li><a href="katalog.html" class="hover:text-[#9d3c5e]">Semua Produk</a></li>
+          <li><a href="katalog.html?category=serum" class="hover:text-[#9d3c5e]">Serum &amp; Essence</a></li>
+          <li><a href="katalog.html?category=moisturizer" class="hover:text-[#9d3c5e]">Moisturizer &amp; Krim</a></li>
+          <li><a href="katalog.html?category=sunscreen" class="hover:text-[#9d3c5e]">Sunscreen &amp; Proteksi</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-4 space-y-3 text-xs">
+        <h4 class="font-bold text-[#1c1c18] uppercase tracking-wider text-xs">Layanan &amp; Bantuan</h4>
+        <ul class="space-y-2">
+          <li><a href="kenali-kulit.html" class="hover:text-[#9d3c5e] font-semibold text-[#9d3c5e]">Kenali Jenis Kulitmu</a></li>
+          <li><a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="hover:text-[#9d3c5e]">Konsultasi WhatsApp Dokter</a></li>
+          <li><span class="text-[#877276]">Email: halo@skincareku.id</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 md:px-12 mt-12 pt-6 border-t border-[#dac0c5]/30 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#877276]">
+      <p>&copy; 2026 Skincareku Indonesia. Hak Cipta Dilindungi Undang-Undang.</p>
+    </div>
+  </footer>
+
+  <!-- DRAWERS & MODALS -->
+  <div id="cart-drawer-backdrop" class="drawer-backdrop" onclick="closeCartDrawer()"></div>
+  <aside id="cart-drawer-panel" class="drawer-panel" aria-label="Keranjang Belanja">
+    <div class="p-5 border-b border-[#dac0c5]/40 flex items-center justify-between bg-white">
+      <div class="flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-2xl text-[#9d3c5e]">shopping_bag</span>
+        <h2 class="font-headline text-lg font-bold text-[#1c1c18]">Keranjang Belanja</h2>
+      </div>
+      <button onclick="closeCartDrawer()" class="p-1 rounded-full hover:bg-[#f7f3ed] text-[#877276] hover:text-[#1c1c18] cursor-pointer">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+    </div>
+    <div class="px-5 py-3 bg-[#c1ebdf]/40 border-b border-[#3f665c]/10 text-xs text-[#3f665c] font-medium flex items-center justify-between">
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-base">local_shipping</span>
+        <span id="free-shipping-text">Gratis Ongkir min. belanja Rp150.000</span>
+      </div>
+      <span class="text-[10px] bg-white text-[#3f665c] px-2 py-0.5 rounded-full border border-[#3f665c]/30 font-bold">KULITSEHAT</span>
+    </div>
+    <div id="cart-drawer-items" class="flex-1 overflow-y-auto p-5 space-y-3.5 custom-scrollbar"></div>
+    <div class="p-5 bg-white border-t border-[#dac0c5]/40 space-y-3.5">
+      <div class="space-y-1.5 text-xs text-[#544246]">
+        <div class="flex justify-between">
+          <span>Subtotal Produk</span>
+          <span id="cart-subtotal" class="font-semibold text-[#1c1c18]">Rp 0</span>
+        </div>
+        <div id="cart-discount-row" class="flex justify-between text-[#9d3c5e]" style="display: none;">
+          <span>Diskon Voucher (KULITSEHAT)</span>
+          <span id="cart-discount" class="font-bold">-Rp 25.000</span>
+        </div>
+        <div class="flex justify-between text-[#3f665c]">
+          <span>Estimasi Ongkos Kirim</span>
+          <span id="cart-shipping" class="font-bold">Gratis</span>
+        </div>
+        <div class="pt-2 border-t border-[#dac0c5]/30 flex justify-between items-baseline text-sm">
+          <span class="font-bold text-[#1c1c18]">Total Pembayaran</span>
+          <span id="cart-total" class="font-headline text-lg font-bold text-[#9d3c5e]">Rp 0</span>
+        </div>
+      </div>
+      <a id="cart-checkout-btn" href="checkout.html" class="w-full py-3.5 px-6 rounded-full bg-[#9d3c5e] hover:bg-[#85304e] text-white font-semibold text-xs tracking-wide shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">
+        <span>Lanjut ke Pembayaran</span>
+        <span class="material-symbols-outlined text-base">arrow_forward</span>
+      </a>
+    </div>
+  </aside>
+
+  <div id="wishlist-drawer-backdrop" class="drawer-backdrop" onclick="closeWishlistDrawer()"></div>
+  <aside id="wishlist-drawer-panel" class="drawer-panel" aria-label="Daftar Wishlist">
+    <div class="p-5 border-b border-[#dac0c5]/40 flex items-center justify-between bg-white">
+      <div class="flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-2xl text-[#9d3c5e]">favorite</span>
+        <h2 class="font-headline text-lg font-bold text-[#1c1c18]">Produk Disimpan (Wishlist)</h2>
+      </div>
+      <button onclick="closeWishlistDrawer()" class="p-1 rounded-full hover:bg-[#f7f3ed] text-[#877276] hover:text-[#1c1c18] cursor-pointer">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+    </div>
+    <div id="wishlist-drawer-items" class="flex-1 overflow-y-auto p-5 space-y-3.5 custom-scrollbar"></div>
+  </aside>
+
+  <div id="quickview-modal-backdrop" class="modal-backdrop" onclick="closeQuickView()">
+    <div class="modal-dialog" onclick="event.stopPropagation()">
+      <div id="quickview-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/user-data.js"></script>
+  <script src="assets/js/user-app.js"></script>
+
+  <script>
+    let activeProduct = PRODUCTS[0];
+    let selectedQuantity = 1;
+
+    // Load Product from URL Query
+    const urlParams = new URLSearchParams(window.location.search);
+    const prodId = urlParams.get('id') || urlParams.get('product') || 'prod-1';
+    const found = PRODUCTS.find(p => p.id === prodId);
+    if (found) activeProduct = found;
+
+    function renderProductDetailPage() {
+      // Breadcrumbs & Title
+      document.title = `${activeProduct.name} — Skincareku`;
+      document.getElementById('pdp-crumb-category').textContent = activeProduct.categoryLabel;
+      document.getElementById('pdp-crumb-title').textContent = activeProduct.name;
+
+      // Gallery Images
+      const mainImg = document.getElementById('pdp-main-image');
+      mainImg.src = activeProduct.image;
+      mainImg.alt = activeProduct.name;
+
+      const thumbsContainer = document.getElementById('pdp-thumbnails');
+      const gallery = activeProduct.galleryImages && activeProduct.galleryImages.length > 0
+        ? activeProduct.galleryImages
+        : [activeProduct.image];
+
+      thumbsContainer.innerHTML = gallery.map((imgUrl, i) => `
+        <button onclick="changeMainImage('${imgUrl}')" class="aspect-square rounded-2xl overflow-hidden border-2 ${i === 0 ? 'border-[#9d3c5e]' : 'border-[#dac0c5]/40'} p-0.5 bg-white cursor-pointer hover:border-[#9d3c5e] transition-colors">
+          <img src="${imgUrl}" alt="Thumbnail ${i + 1}" class="w-full h-full object-cover rounded-xl">
+        </button>
+      `).join('');
+
+      // Badges
+      const badgeEl = document.getElementById('pdp-badge');
+      if (activeProduct.badge) {
+        badgeEl.textContent = activeProduct.badge;
+        badgeEl.style.display = 'inline-block';
+      } else {
+        badgeEl.style.display = 'none';
+      }
+
+      const discTag = document.getElementById('pdp-discount-tag');
+      const discBadge = document.getElementById('pdp-discount-badge');
+      if (activeProduct.discountPercent) {
+        discTag.textContent = `Hemat ${activeProduct.discountPercent}%`;
+        discTag.style.display = 'inline-block';
+        discBadge.textContent = `Hemat ${activeProduct.discountPercent}%`;
+        discBadge.style.display = 'inline-block';
+      } else {
+        discTag.style.display = 'none';
+        discBadge.style.display = 'none';
+      }
+
+      document.getElementById('pdp-watermark-bpom').textContent = activeProduct.bpomNo;
+      document.getElementById('pdp-category-pill').textContent = activeProduct.categoryLabel;
+      document.getElementById('pdp-rating').textContent = activeProduct.rating;
+      document.getElementById('pdp-reviews-count').textContent = `(${activeProduct.reviewsCount} ulasan)`;
+      document.getElementById('pdp-title').textContent = activeProduct.name;
+      document.getElementById('pdp-rationale').innerHTML = `
+        <span class="material-symbols-outlined text-base">spa</span>
+        <span>Rasional Klinis: ${activeProduct.clinicalRationale}</span>
+      `;
+
+      // Price
+      document.getElementById('pdp-price').textContent = formatRupiah(activeProduct.price);
+      const origPriceEl = document.getElementById('pdp-original-price');
+      if (activeProduct.originalPrice) {
+        origPriceEl.textContent = formatRupiah(activeProduct.originalPrice);
+        origPriceEl.style.display = 'inline';
+      } else {
+        origPriceEl.style.display = 'none';
+      }
+
+      document.getElementById('pdp-desc').textContent = activeProduct.description;
+
+      // Key Benefits
+      const benefitsContainer = document.getElementById('pdp-benefits');
+      benefitsContainer.innerHTML = activeProduct.keyBenefits.map(b => `
+        <li class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-emerald-600 text-sm">check_circle</span>
+          <span>${b}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('pdp-size-label').textContent = activeProduct.size;
+
+      // Tab Data
+      if (activeProduct.usageInstructions) {
+        document.getElementById('pdp-timing').textContent = activeProduct.usageInstructions.timing;
+        document.getElementById('pdp-frequency').textContent = activeProduct.usageInstructions.frequency;
+        document.getElementById('pdp-usage-tips').textContent = activeProduct.usageInstructions.tips;
+        document.getElementById('pdp-usage-steps').innerHTML = activeProduct.usageInstructions.steps.map(step => `
+          <li>${step}</li>
+        `).join('');
+      }
+
+      if (activeProduct.productInfo) {
+        document.getElementById('pdp-info-texture').textContent = activeProduct.productInfo.texture;
+        document.getElementById('pdp-info-ph').textContent = activeProduct.productInfo.phLevel;
+        document.getElementById('pdp-info-suitable').textContent = activeProduct.productInfo.suitableFor;
+      }
+      document.getElementById('pdp-active-ingredients-full').textContent = activeProduct.activeIngredients;
+
+      // Related Products
+      const related = PRODUCTS.filter(p => p.id !== activeProduct.id).slice(0, 3);
+      const relatedGrid = document.getElementById('pdp-related-grid');
+      relatedGrid.innerHTML = related.map(p => `
+        <div class="bg-white rounded-2xl p-4 border border-[#dac0c5]/40 hover:shadow-md transition-all flex gap-3.5 items-center">
+          <img src="${p.image}" alt="${p.name}" class="w-16 h-16 rounded-xl object-cover bg-[#f7f3ed] shrink-0">
+          <div class="min-w-0 flex-1">
+            <h4 class="font-headline text-xs sm:text-sm font-semibold truncate">
+              <a href="produk.html?id=${p.id}" class="hover:text-[#9d3c5e]">${p.name}</a>
+            </h4>
+            <span class="text-[11px] text-[#877276] block">${p.size} • ${p.categoryLabel}</span>
+            <div class="flex items-center justify-between mt-1">
+              <span class="text-xs font-bold text-[#9d3c5e]">${formatRupiah(p.price)}</span>
+              <button onclick="addToCart('${p.id}', 1); openCartDrawer();" class="text-[11px] font-bold text-[#9d3c5e] hover:underline cursor-pointer">+ Keranjang</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      updatePdpWishlistButton();
+    }
+
+    function changeMainImage(url) {
+      document.getElementById('pdp-main-image').src = url;
+    }
+
+    function changePdpQty(delta) {
+      selectedQuantity = Math.max(1, selectedQuantity + delta);
+      document.getElementById('pdp-qty-display').textContent = selectedQuantity;
+    }
+
+    function handlePdpAddToCart() {
+      addToCart(activeProduct.id, selectedQuantity);
+      openCartDrawer();
+    }
+
+    function handlePdpBuyNow() {
+      addToCart(activeProduct.id, selectedQuantity, false);
+      window.location.href = 'checkout.html';
+    }
+
+    function handlePdpWishlistToggle() {
+      toggleWishlist(activeProduct.id);
+      updatePdpWishlistButton();
+    }
+
+    function updatePdpWishlistButton() {
+      const wishlist = getUserWishlist();
+      const isSaved = wishlist.includes(activeProduct.id);
+      const btn = document.getElementById('pdp-wishlist-btn');
+      if (btn) {
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (isSaved) {
+          icon.classList.add('fill-icon', 'text-[#9d3c5e]');
+          btn.classList.add('text-[#9d3c5e]');
+        } else {
+          icon.classList.remove('fill-icon', 'text-[#9d3c5e]');
+          btn.classList.remove('text-[#9d3c5e]');
+        }
+      }
+    }
+
+    function switchPdpTab(tabId) {
+      const tabs = ['cara-pakai', 'informasi', 'komposisi', 'klaim'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const content = document.getElementById(`tab-content-${t}`);
+        if (t === tabId) {
+          btn.classList.add('active');
+          content.classList.remove('hidden');
+        } else {
+          btn.classList.remove('active');
+          content.classList.add('hidden');
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProductDetailPage();
+    });
+  </script>
+</body>
+</html>
